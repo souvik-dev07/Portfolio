@@ -70,7 +70,7 @@ function Home() {
                 Recent Public Activity
               </h2>
               <span className="text-[10px] text-muted font-mono">
-                github.com/SGOD-pro
+                github.com/souvik-dev07
               </span>
             </div>
 
@@ -116,12 +116,12 @@ function Home() {
                   Public repositories and commits tracked on GitHub.
                 </p>
                 <a
-                  href="https://github.com/SGOD-pro"
+                  href="https://github.com/souvik-dev07"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-block text-xs font-mono text-command hover:underline"
                 >
-                  Inspect SGOD-pro on GitHub ↗
+                  Inspect souvik-dev07 on GitHub ↗
                 </a>
               </div>
             )}

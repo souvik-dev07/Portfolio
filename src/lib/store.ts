@@ -5,6 +5,7 @@ import type {
   ProjectListResult,
 } from "./github/types";
 import { getLocalCache, setLocalCache } from "./client-cache";
+import { GITHUB_CONFIG } from "./github/config";
 
 interface GitHubState {
   profile: GitHubProfile | null;
@@ -62,7 +63,7 @@ const store = createStore<GitHubState>({
     }
 
     // 2. Return immediately if valid in local cache
-    const cached = getLocalCache<GitHubProfile>("profile:SGOD-pro");
+    const cached = getLocalCache<GitHubProfile>(`profile:${GITHUB_CONFIG.username}`);
     if (cached) {
       store.setState({ profile: cached, profileLoading: false });
       return;
@@ -79,7 +80,7 @@ const store = createStore<GitHubState>({
           const data = await res.json();
           if (data?.profile) {
             store.setState({ profile: data.profile, profileLoading: false });
-            setLocalCache("profile:SGOD-pro", data.profile);
+            setLocalCache(`profile:${GITHUB_CONFIG.username}`, data.profile);
             return;
           }
         }
@@ -103,7 +104,7 @@ const store = createStore<GitHubState>({
     }
 
     // 2. Return immediately if valid in local cache
-    const cached = getLocalCache<ProjectListResult>("projects:SGOD-pro");
+    const cached = getLocalCache<ProjectListResult>(`projects:${GITHUB_CONFIG.username}`);
     if (cached && cached.projects && cached.projects.length > 0) {
       store.setState({ projectsData: cached, projectsLoading: false });
       return;
@@ -120,7 +121,7 @@ const store = createStore<GitHubState>({
           const data = await res.json();
           if (data && data.projects && data.projects.length > 0) {
             store.setState({ projectsData: data, projectsLoading: false });
-            setLocalCache("projects:SGOD-pro", data);
+            setLocalCache(`projects:${GITHUB_CONFIG.username}`, data);
             return;
           }
         }
@@ -144,7 +145,7 @@ const store = createStore<GitHubState>({
     }
 
     // 2. Return immediately if valid in local cache
-    const cached = getLocalCache<GitHubActivityItem[]>("activity:SGOD-pro");
+    const cached = getLocalCache<GitHubActivityItem[]>(`activity:${GITHUB_CONFIG.username}`);
     if (cached && cached.length > 0) {
       store.setState({ activity: cached, activityLoading: false });
       return;
@@ -165,7 +166,7 @@ const store = createStore<GitHubState>({
               (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
             );
             store.setState({ activity: sorted, activityLoading: false });
-            setLocalCache("activity:SGOD-pro", sorted);
+            setLocalCache(`activity:${GITHUB_CONFIG.username}`, sorted);
             return;
           } else if (store.getState().activity.length === 0 && Array.isArray(data?.activity)) {
             store.setState({ activity: data.activity, activityLoading: false });

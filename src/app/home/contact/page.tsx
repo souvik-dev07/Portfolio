@@ -23,7 +23,9 @@ function Contact() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange =
     (field: keyof FormState) =>
@@ -49,17 +51,35 @@ function Contact() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validate()) return;
+    if (!validate() || sending) return;
 
-    setSubmitted(true);
-    // Create mailto URL
-    const mailtoSubject = encodeURIComponent(`[Portfolio] ${formState.subject} from ${formState.name}`);
-    const mailtoBody = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-    );
-    window.location.href = `mailto:souvik.dev07@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    setSending(true);
+    setSubmitted(false);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/send-mail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+
+      if (!response.ok) {
+        setSubmitError(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+      setFormState({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setSubmitError("Network error. Please try again or email directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -175,15 +195,19 @@ function Contact() {
               </p>
               <button
                 type="submit"
-                className="rounded-lg bg-accent text-accent-foreground px-4 py-2 text-xs font-sans font-semibold hover:bg-accent-hover transition shadow-[0_2px_12px_rgba(214,56,37,0.3)] cursor-pointer"
+                disabled={sending}
+                className="rounded-lg bg-accent text-accent-foreground px-4 py-2 text-xs font-sans font-semibold hover:bg-accent-hover transition shadow-[0_2px_12px_rgba(214,56,37,0.3)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send via Email →
+                {sending ? "Sending..." : "Send Message →"}
               </button>
             </div>
 
-            {submitted && (
-              <div className="rounded-lg border border-command/40 bg-command/15 p-3 text-xs font-sans text-foreground">
-                Email draft opened in your email client. If it did not open automatically, you can also write directly to{" "}
+            {submitError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-red-500/40 bg-red-500/15 p-3 text-xs font-sans text-foreground"
+              >
+                {submitError} You can also write directly to{" "}
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -192,6 +216,15 @@ function Contact() {
                   souvik.dev07@gmail.com
                 </button>
                 .
+              </div>
+            )}
+
+            {submitted && (
+              <div
+                role="status"
+                className="rounded-lg border border-command/40 bg-command/15 p-3 text-xs font-sans text-foreground"
+              >
+                Message sent successfully! Thanks for reaching out.
               </div>
             )}
           </form>
@@ -228,12 +261,12 @@ function Contact() {
                 <p className="text-xs font-sans text-muted">GitHub</p>
                 <div className="mt-1">
                   <Link
-                    href="https://github.com/SGOD-pro"
+                    href="https://github.com/souvik-dev07"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-mono text-command hover:underline inline-flex items-center gap-1"
                   >
-                    github.com/SGOD-pro ↗
+                    github.com/souvik-dev07 ↗
                   </Link>
                 </div>
               </div>

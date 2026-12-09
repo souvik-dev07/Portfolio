@@ -41,7 +41,7 @@ export default function HomeLoading() {
                 Recent Public Activity
               </span>
               <span className="text-[10px] text-muted font-mono">
-                github.com/SGOD-pro
+                github.com/souvik-dev07
               </span>
             </div>
 

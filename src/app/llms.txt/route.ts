@@ -5,7 +5,7 @@ import { CERTIFICATES, RESUME_URL } from "@/lib/certificates";
 export const revalidate = 3600;
 
 export async function GET() {
-  let projectsSection = "- Projects are fetched from https://github.com/SGOD-pro";
+  let projectsSection = "- Projects are fetched from https://github.com/souvik-dev07";
   try {
     const result = await getProjectsList();
     if (result.projects.length > 0) {
@@ -25,7 +25,7 @@ export async function GET() {
     (c) => `- **${c.title}** (${c.issuer}, ${c.date}) — ${c.description}`
   ).join("\n");
 
-  const body = `# Souvik Karmakar (@SGOD-pro)
+  const body = `# Souvik Karmakar (@souvik-dev07)
 
 > Fullstack Developer & Applied AI Engineer specializing in TypeScript, Next.js, React, Python, AI agent systems, and resilient backend architectures.
 
@@ -49,14 +49,14 @@ export async function GET() {
 - **2024 — Backend Integration, Docker & Fullstack Development:** Integrated backend APIs and services into web applications, learned Docker containerization, and transitioned into fullstack development.
 - **2023 — Web Development Foundations:** Started web development building responsive interfaces and client-side behavior using HTML, CSS, and JavaScript.
 
-## Public Projects (GitHub @SGOD-pro)
+## Public Projects (GitHub @souvik-dev07)
 ${projectsSection}
 
 ## Certifications & Hackathons
 ${certsSection}
 
 ## Links
-- GitHub: https://github.com/SGOD-pro
+- GitHub: https://github.com/souvik-dev07
 - Resume: ${RESUME_URL}
 `;
 

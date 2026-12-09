@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     template: "%s | Souvik Karmakar",
   },
   description:
-    "Portfolio of Souvik Karmakar (@SGOD-pro) - Fullstack Developer & Applied AI Engineer specializing in TypeScript, Next.js, and Python.",
+    "Portfolio of Souvik Karmakar (@souvik-dev07) - Fullstack Developer & Applied AI Engineer specializing in TypeScript, Next.js, and Python.",
   keywords: [
     "Souvik Karmakar",
-    "SGOD-pro",
+    "souvik-dev07",
     "Fullstack Developer",
     "Applied AI Engineer",
     "TypeScript",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "Python",
     "Software Engineer",
   ],
-  authors: [{ name: "Souvik Karmakar", url: "https://github.com/SGOD-pro" }],
+  authors: [{ name: "Souvik Karmakar", url: "https://github.com/souvik-dev07" }],
   creator: "Souvik Karmakar",
   robots: {
     index: true,
@@ -56,9 +56,9 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Souvik Karmakar",
-  alternateName: "SGOD-pro",
+  alternateName: "souvik-dev07",
   jobTitle: "Fullstack Developer & Applied AI Engineer",
-  sameAs: ["https://github.com/SGOD-pro"],
+  sameAs: ["https://github.com/souvik-dev07"],
 };
 
 export default function RootLayout({

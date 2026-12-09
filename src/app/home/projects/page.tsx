@@ -315,7 +315,7 @@ function getProjectDescription(project: GitHubRepo): string {
   if (project.description && project.description.trim().length > 0) {
     return project.description.trim();
   }
-  return PROJECT_DESCRIPTIONS[project.name] || `Verified software repository by @SGOD-pro specialized in ${project.language || "modern development"}.`;
+  return PROJECT_DESCRIPTIONS[project.name] || `Verified software repository by @souvik-dev07 specialized in ${project.language || "modern development"}.`;
 }
 
 // 2. Project List / Selector View
@@ -401,7 +401,7 @@ function ProjectListView({
             activity directly on GitHub.
           </p>
           <a
-            href="https://github.com/SGOD-pro"
+            href="https://github.com/souvik-dev07"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block mt-4 rounded-lg border border-command/60 bg-command/15 px-4 py-2 text-xs text-command hover:bg-command/25 transition font-mono"

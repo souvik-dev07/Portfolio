@@ -1,6 +1,6 @@
 export const GITHUB_CONFIG = {
-  username: "SGOD-pro",
-  // Small list of verified public repositories belonging to SGOD-pro
+  username: process.env.GITHUB_USERNAME || "souvik-dev07",
+  // Small list of verified public repositories belonging to souvik-dev07
   verifiedFallbackRepositories: [
     "Portfolio",
   ],

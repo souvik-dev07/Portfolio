@@ -20,26 +20,26 @@ const VERIFIED_FALLBACK_ACTIVITY: GitHubActivityItem[] = [
   {
     id: "act-portfolio",
     type: "PushEvent",
-    repo: "SGOD-pro/Portfolio",
+    repo: `${GITHUB_CONFIG.username}/Portfolio`,
     date: "2026-11-17T05:09:35Z",
     description: "push: Portfolio shell & architecture updates",
-    url: "https://github.com/SGOD-pro/Portfolio",
+    url: `https://github.com/${GITHUB_CONFIG.username}/Portfolio`,
   },
   {
     id: "act-travel",
     type: "PushEvent",
-    repo: "SGOD-pro/travel-agent",
+    repo: `${GITHUB_CONFIG.username}/travel-agent`,
     date: "2026-11-17T04:55:12Z",
     description: "push: Autonomous travel itinerary planning",
-    url: "https://github.com/SGOD-pro/travel-agent",
+    url: `https://github.com/${GITHUB_CONFIG.username}/travel-agent`,
   },
   {
     id: "act-knowledge",
     type: "PushEvent",
-    repo: "SGOD-pro/knowledge-retrieval-engine",
+    repo: `${GITHUB_CONFIG.username}/knowledge-retrieval-engine`,
     date: "2026-11-17T04:20:00Z",
     description: "push: Retrieval-augmented generation pipeline",
-    url: "https://github.com/SGOD-pro/knowledge-retrieval-engine",
+    url: `https://github.com/${GITHUB_CONFIG.username}/knowledge-retrieval-engine`,
   },
 ];
 

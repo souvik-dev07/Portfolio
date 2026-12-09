@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { resolveMarkdownUrl } from "@/lib/markdown/resolveUrl";
+import { GITHUB_CONFIG } from "@/lib/github/config";
 import MermaidBlock from "@/components/MermaidBlock";
 
 export { resolveMarkdownUrl };
@@ -227,7 +228,7 @@ export default function SafeMarkdown({
     }
 
     const parts = repo.split("/");
-    const owner = parts.length > 1 ? parts[0] : "SGOD-pro";
+    const owner = parts.length > 1 ? parts[0] : GITHUB_CONFIG.username;
     const repoName = parts.length > 1 ? parts[1] : parts[0];
 
     const lines = content.replace(/\r\n/g, "\n").split("\n");

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getLocalCache } from "@/lib/client-cache";
+import { GITHUB_CONFIG } from "@/lib/github/config";
 import type { ProjectListResult } from "@/lib/github/types";
 import { useGitHubStore } from "@/lib/store";
 import { useViewTransition } from "@/hooks/useViewTransition";
@@ -200,14 +201,14 @@ function CommandBox() {
     const merged = [...STATIC_CANDIDATES];
     const projects =
       projectsData?.projects ||
-      getLocalCache<ProjectListResult>("projects:SGOD-pro")?.projects ||
+      getLocalCache<ProjectListResult>(`projects:${GITHUB_CONFIG.username}`)?.projects ||
       [];
     for (const p of projects) {
       if (!merged.some((m) => m.name.toLowerCase() === p.name.toLowerCase())) {
         merged.push({
           name: p.name,
           type: "project",
-          description: p.description || "Public repository by @SGOD-pro",
+          description: p.description || `Public repository by @${GITHUB_CONFIG.username}`,
           route: `/home/projects?project=${encodeURIComponent(p.name)}&doc=readme`,
         });
       }

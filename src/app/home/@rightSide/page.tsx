@@ -344,16 +344,16 @@ function DefaultSidebar() {
       {/* GitHub Profile Picture & Stats - Prominent Avatar with details below */}
       <div className="flex flex-col items-center text-center gap-2.5 py-3 px-1 shrink-0">
         <a
-          href="https://github.com/SGOD-pro"
+          href="https://github.com/souvik-dev07"
           target="_blank"
           rel="noopener noreferrer"
           className="relative group/avatar focus-visible:outline-2 focus-visible:outline-focus rounded-full shrink-0"
-          title="View SGOD-pro on GitHub"
+          title="View souvik-dev07 on GitHub"
         >
           <div className="relative w-24 h-24 sm:w-26 sm:h-26 rounded-full p-1 border border-border/80 bg-surface-secondary/40 group-hover/avatar:border-command transition-colors duration-200">
             <Image
               unoptimized
-              src="https://github.com/SGOD-pro.png?size=300"
+              src="https://github.com/souvik-dev07.png?size=300"
               alt="Souvik Karmakar"
               width={104}
               height={104}
@@ -376,7 +376,7 @@ function DefaultSidebar() {
             {displayName}
           </span>
           <span className="text-[11px] text-muted -mt-0.5 mb-1.5">
-            @SGOD-pro
+            @souvik-dev07
           </span>
 
           {/* Contributions + Followers + Following */}
@@ -412,7 +412,7 @@ function DefaultSidebar() {
         <section className="mt-2.5 flex flex-col gap-2">
           <LineBox className="w-full">
             <Link
-              href="https://github.com/SGOD-pro"
+              href="https://github.com/souvik-dev07"
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full min-w-0 flex-col gap-0.5 group/link py-1 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-1 rounded transition-colors"
@@ -421,7 +421,7 @@ function DefaultSidebar() {
                 GitHub
               </span>
               <span className="truncate w-full text-command lowercase text-xs font-mono">
-                github.com/SGOD-pro
+                github.com/souvik-dev07
               </span>
             </Link>
           </LineBox>
