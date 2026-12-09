@@ -2,13 +2,78 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 interface ContactPayload {
-  name?: unknown;
-  email?: unknown;
-  subject?: unknown;
-  message?: unknown;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTROL_CHARS_REGEX = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
+
+const LIMITS = {
+  name: { min: 2, max: 100 },
+  email: { max: 254 },
+  subject: { min: 2, max: 150 },
+  message: { min: 10, max: 5000 },
+} as const;
+
+function sanitizeSingleLine(value: string): string {
+  return value
+    .replace(CONTROL_CHARS_REGEX, "")
+    .replace(/[\r\n]+/g, " ")
+    .trim();
+}
+
+function sanitizeMessage(value: string): string {
+  return value.replace(CONTROL_CHARS_REGEX, "").trim();
+}
+
+function validateAndSanitizePayload(
+  raw: Record<string, unknown>
+): { data: ContactPayload } | { error: string } {
+  if (
+    typeof raw.name !== "string" ||
+    typeof raw.email !== "string" ||
+    typeof raw.subject !== "string" ||
+    typeof raw.message !== "string"
+  ) {
+    return { error: "All fields (name, email, subject, message) are required." };
+  }
+
+  const name = sanitizeSingleLine(raw.name);
+  const email = sanitizeSingleLine(raw.email).toLowerCase();
+  const subject = sanitizeSingleLine(raw.subject);
+  const message = sanitizeMessage(raw.message);
+
+  if (!name || !email || !subject || !message) {
+    return { error: "All fields (name, email, subject, message) are required." };
+  }
+
+  if (name.length < LIMITS.name.min || name.length > LIMITS.name.max) {
+    return {
+      error: `Name must be between ${LIMITS.name.min} and ${LIMITS.name.max} characters.`,
+    };
+  }
+
+  if (email.length > LIMITS.email.max || !EMAIL_REGEX.test(email)) {
+    return { error: "Please provide a valid email address." };
+  }
+
+  if (subject.length < LIMITS.subject.min || subject.length > LIMITS.subject.max) {
+    return {
+      error: `Subject must be between ${LIMITS.subject.min} and ${LIMITS.subject.max} characters.`,
+    };
+  }
+
+  if (message.length < LIMITS.message.min || message.length > LIMITS.message.max) {
+    return {
+      error: `Message must be between ${LIMITS.message.min} and ${LIMITS.message.max} characters.`,
+    };
+  }
+
+  return { data: { name, email, subject, message } };
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -20,31 +85,23 @@ function escapeHtml(value: string): string {
 }
 
 export async function POST(request: Request) {
-  let body: ContactPayload;
+  let rawBody: unknown;
   try {
-    body = (await request.json()) as ContactPayload;
+    rawBody = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 401 });
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const subject = typeof body.subject === "string" ? body.subject.trim() : "";
-  const message = typeof body.message === "string" ? body.message.trim() : "";
-
-  if (!name || !email || !subject || !message) {
-    return NextResponse.json(
-      { error: "All fields (name, email, subject, message) are required." },
-      { status: 400 }
-    );
+  if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 401 });
   }
 
-  if (!EMAIL_REGEX.test(email)) {
-    return NextResponse.json(
-      { error: "Please provide a valid email address." },
-      { status: 400 }
-    );
+  const result = validateAndSanitizePayload(rawBody as Record<string, unknown>);
+  if ("error" in result) {
+    return NextResponse.json({ error: result.error }, { status: 401 });
   }
+
+  const { name, email, subject, message } = result.data;
 
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;

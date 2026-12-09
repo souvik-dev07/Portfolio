@@ -36,24 +36,53 @@ function Contact() {
       }
     };
 
-  const validate = () => {
+  const sanitizeSingleLine = (value: string) =>
+    value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").replace(/[\r\n]+/g, " ").trim();
+
+  const sanitizeMessage = (value: string) =>
+    value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
+
+  const validate = (): FormState | null => {
+    const sanitized: FormState = {
+      name: sanitizeSingleLine(formState.name),
+      email: sanitizeSingleLine(formState.email).toLowerCase(),
+      subject: sanitizeSingleLine(formState.subject),
+      message: sanitizeMessage(formState.message),
+    };
+
     const nextErrors: FormErrors = {};
-    if (!formState.name.trim()) nextErrors.name = "Please enter your name";
-    if (!formState.email.trim()) {
+    if (!sanitized.name) {
+      nextErrors.name = "Please enter your name";
+    } else if (sanitized.name.length < 2 || sanitized.name.length > 100) {
+      nextErrors.name = "Name must be between 2 and 100 characters";
+    }
+
+    if (!sanitized.email) {
       nextErrors.email = "Please enter your email address";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email)) {
+    } else if (sanitized.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sanitized.email)) {
       nextErrors.email = "Please enter a valid email address";
     }
-    if (!formState.subject.trim()) nextErrors.subject = "Please enter a subject";
-    if (!formState.message.trim()) nextErrors.message = "Please enter your message";
+
+    if (!sanitized.subject) {
+      nextErrors.subject = "Please enter a subject";
+    } else if (sanitized.subject.length < 2 || sanitized.subject.length > 150) {
+      nextErrors.subject = "Subject must be between 2 and 150 characters";
+    }
+
+    if (!sanitized.message) {
+      nextErrors.message = "Please enter your message";
+    } else if (sanitized.message.length < 10 || sanitized.message.length > 5000) {
+      nextErrors.message = "Message must be between 10 and 5000 characters";
+    }
 
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    return Object.keys(nextErrors).length === 0 ? sanitized : null;
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validate() || sending) return;
+    const sanitizedPayload = validate();
+    if (!sanitizedPayload || sending) return;
 
     setSending(true);
     setSubmitted(false);
@@ -63,7 +92,7 @@ function Contact() {
       const response = await fetch("/api/send-mail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
+        body: JSON.stringify(sanitizedPayload),
       });
 
       const data = (await response.json().catch(() => ({}))) as { error?: string };
